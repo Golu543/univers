@@ -171,6 +171,14 @@ class DebianVersionTest(TestCase):
         assert compare_versions("2:0.0.44-nobin", "2:0.0.44-1") == 1
         assert compare_versions("2:0.0.44-1", "2:0.0.44-1") == 0
 
-    @pytest.mark.xfail(reason="Not yet supported")
     def test_can_parse_complex_version_is_not_invalid(self):
-        Version.from_string("1:1.12_1.12.6-1+deb9u1build0.18.04.1")
+        v = Version.from_string("1:1.12_1.12.6-1+deb9u1build0.18.04.1")
+        assert v.epoch == 1
+        assert v.upstream == "1.12_1.12.6"
+        assert v.revision == "1+deb9u1build0.18.04.1"
+        assert (
+            compare_versions(
+                "1:1.12_1.12.6-1+deb9u1build0.18.04.1", "1:1.12_1.12.6-1+deb9u1build0.18.04.1"
+            )
+            == 0
+        )

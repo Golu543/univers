@@ -176,10 +176,10 @@ is_valid_debian_version = re.compile(
     r"("
     # upstream  can contain only alphanumerics and the characters . + -
     # ~ (full stop, plus, hyphen, tilde)
-    r"[A-Za-z0-9\.\+\~\-]+"
+    r"[A-Za-z0-9\.\+\~\-_]+"
     r"|"
     # If there is no debian_revision then hyphens are not allowed in version.
-    r"[A-Za-z0-9\.\+\~]+-[A-Za-z0-9\+\.\~]+"
+    r"[A-Za-z0-9\.\+\~_]+-[A-Za-z0-9\+\.\~_]+"
     r")?"
     r"$"
 ).match
@@ -435,4 +435,5 @@ characters_order = {
     "+": 54,
     "-": 55,
     ".": 56,
+    "_": 57,
 }
